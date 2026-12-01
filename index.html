@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Web Builds | Rochester, NY</title>
+    <style>
+        :root {
+            --bg-color: #0B1120;
+            --card-bg: #1E293B;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --accent: #F59E0B; /* DJ App Gold */
+            --accent-hover: #D97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #000;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            transition: background 0.2s;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Services Section */
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        @media (min-width: 600px) {
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            list-style-type: none;
+            color: var(--text-muted);
+        }
+
+        .card ul li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: "✓";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 50px;
+            text-align: center;
+            border: 1px solid #334155;
+        }
+
+        .portfolio h2 {
+            margin-bottom: 15px;
+        }
+
+        .portfolio p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .screenshot-placeholder {
+            width: 100%;
+            height: 250px;
+            background-color: #0F172A;
+            border: 2px dashed #475569;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        
+        /* When you get your screenshots from Gemini, replace the div above with:
+           <img src="your-image-link.png" alt="DJ Dan's Music Bingo" style="width:100%; border-radius:8px; margin-bottom:20px;"> 
+        */
+
+        .demo-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 1px solid var(--accent);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: var(--text-muted);
+        }
+
+        .footer a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- HERO -->
+        <section class="hero">
+            <h1>Prime Web Builds</h1>
+            <p>Rochester's Custom Web & App Solutions</p>
+            <p style="font-size: 1rem; margin-bottom: 30px;">Professional, mobile-friendly sites live in 24–48 hours. Flat rate. No hidden fees.</p>
+            <a href="mailto:primewebbuildsrochesterny@gmail.com" class="cta-btn">Get Your Site for $150</a>
+        </section>
+
+        <!-- SERVICES -->
+        <h2 class="section-title">The $150 Quick Close</h2>
+        <div class="services-grid">
+            <div class="card">
+                <h3>What You Get</h3>
+                <ul>
+                    <li>Custom 1-page website or app</li>
+                    <li>Mobile-first design</li>
+                    <li>Direct Venmo/Cash App integration</li>
+                    <li>Deployed to GitHub Pages (Free Hosting)</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Why Prime?</h3>
+                <ul>
+                    <li>I build from scratch—no cookie-cutter templates</li>
+                    <li>No monthly subscription fees</li>
+                    <li>Fast turnaround (24-48 hours)</li>
+                    <li>Built by a local Rochester tradesman & developer</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PORTFOLIO -->
+        <section class="portfolio">
+            <h2>Recent Work</h2>
+            <p><strong>DJ Dan's Music Bingo</strong></p>
+            <p>An interactive, fully deployed web app built for a local DJ. Features include a Fairness Queue, VIP Pre-Event lists, live event cues, and a 2-deck mixer.</p>
+            
+            <!-- Screenshot Placeholder -->
+            <div class="screenshot-placeholder">
+                [ Insert your DJ App screenshot here ]
+            </div>
+
+            <a href="https://phiprime13.github.io/djdan-bingo/" target="_blank" class="demo-link">View Live Demo ↗</a>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>Ready to start? Email me at:</p>
+            <p style="margin-top: 10px; font-size: 1.2rem;">
+                <a href="mailto:primewebbuildsrochesterny@gmail.com">primewebbuildsrochesterny@gmail.com</a>
+            </p>
+            <p style="margin-top: 20px; font-size: 0.9rem;">&copy; 2026 Prime Web Builds. Rochester, NY.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
