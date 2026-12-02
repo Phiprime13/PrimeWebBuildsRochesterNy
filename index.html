@@ -1,225 +1,408 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prime Web Builds | Rochester, NY</title>
-    <style>
-        :root {
-            --bg-color: #0B1120;
-            --card-bg: #1E293B;
-            --text-main: #F8FAFC;
-            --text-muted: #94A3B8;
-            --accent: #F59E0B; /* DJ App Gold */
-            --accent-hover: #D97706;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 40px 20px;
-            margin-bottom: 40px;
-            border-bottom: 1px solid #334155;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            color: var(--accent);
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            margin-bottom: 25px;
-        }
-
-        .cta-btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: #000;
-            padding: 15px 30px;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            transition: background 0.2s;
-        }
-
-        .cta-btn:hover {
-            background-color: var(--accent-hover);
-        }
-
-        /* Services Section */
-        .section-title {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-            margin-bottom: 50px;
-        }
-
-        @media (min-width: 600px) {
-            .services-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            padding: 25px;
-            border-radius: 12px;
-            border: 1px solid #334155;
-        }
-
-        .card h3 {
-            color: var(--accent);
-            margin-bottom: 15px;
-        }
-
-        .card ul {
-            list-style-type: none;
-            color: var(--text-muted);
-        }
-
-        .card ul li {
-            margin-bottom: 10px;
-            padding-left: 20px;
-            position: relative;
-        }
-
-        .card ul li::before {
-            content: "✓";
-            color: var(--accent);
-            position: absolute;
-            left: 0;
-            font-weight: bold;
-        }
-
-        /* Portfolio Section */
-        .portfolio {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 50px;
-            text-align: center;
-            border: 1px solid #334155;
-        }
-
-        .portfolio h2 {
-            margin-bottom: 15px;
-        }
-
-        .portfolio p {
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        .screenshot-placeholder {
-            width: 100%;
-            height: 250px;
-            background-color: #0F172A;
-            border: 2px dashed #475569;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-        
-        /* When you get your screenshots from Gemini, replace the div above with:
-           <img src="your-image-link.png" alt="DJ Dan's Music Bingo" style="width:100%; border-radius:8px; margin-bottom:20px;"> 
-        */
-
-        .demo-link {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: bold;
-            border-bottom: 1px solid var(--accent);
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid #334155;
-            color: var(--text-muted);
-        }
-
-        .footer a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-weight: bold;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Web Builds | Rochester, NY</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #070B14;
+      color: #F8FAFC;
+    }
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .ambient-glow {
+      background-image:
+        radial-gradient(ellipse 65% 45% at 50% -10%, rgba(245, 158, 11, 0.14), transparent 70%),
+        radial-gradient(circle at 85% 35%, rgba(56, 189, 248, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(245, 158, 11, 0.05), transparent 45%);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #D97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.55) 0%, rgba(15, 23, 42, 0.75) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.7);
+    }
+    .glass-card-gold {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.65) 0%, rgba(15, 23, 42, 0.85) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 24px 60px -20px rgba(245, 158, 11, 0.16);
+    }
+  </style>
 </head>
-<body>
+<body class="ambient-glow min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
 
-    <div class="container">
-        <!-- HERO -->
-        <section class="hero">
-            <h1>Prime Web Builds</h1>
-            <p>Rochester's Custom Web & App Solutions</p>
-            <p style="font-size: 1rem; margin-bottom: 30px;">Professional, mobile-friendly sites live in 24–48 hours. Flat rate. No hidden fees.</p>
-            <a href="mailto:primewebbuildsrochesterny@gmail.com" class="cta-btn">Get Your Site for $150</a>
-        </section>
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/70 bg-[#070B14]/80 backdrop-blur-xl">
+    <div class="max-w-5xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-300 via-amber-500 to-amber-600 text-slate-950 font-black text-sm flex items-center justify-center shadow-md shadow-amber-500/20">
+          P
+        </span>
+        <div class="leading-tight">
+          <span class="text-sm sm:text-base font-bold tracking-tight text-white group-hover:text-amber-300 transition-colors">Prime Web Builds</span>
+          <span class="block text-[10px] uppercase tracking-[0.18em] text-slate-400">Rochester, NY</span>
+        </div>
+      </a>
 
-        <!-- SERVICES -->
-        <h2 class="section-title">The $150 Quick Close</h2>
-        <div class="services-grid">
-            <div class="card">
-                <h3>What You Get</h3>
-                <ul>
-                    <li>Custom 1-page website or app</li>
-                    <li>Mobile-first design</li>
-                    <li>Direct Venmo/Cash App integration</li>
-                    <li>Deployed to GitHub Pages (Free Hosting)</li>
-                </ul>
+      <nav class="hidden sm:flex items-center gap-6 text-xs font-medium text-slate-300">
+        <a href="#package" class="hover:text-amber-300 transition-colors">The $150 Build</a>
+        <a href="#work" class="hover:text-amber-300 transition-colors">Recent Work</a>
+        <a href="#process" class="hover:text-amber-300 transition-colors">How It Works</a>
+      </nav>
+
+      <button type="button" data-open-booking class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold tracking-wide shadow-lg shadow-amber-500/20 transition-all">
+        Book a Build
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-5">
+
+    <!-- HERO SECTION -->
+    <section class="py-16 sm:py-24 text-center max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-semibold tracking-wide mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+        Rochester's Custom Web &amp; App Studio
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+        Hand-Crafted Sites That Look Like a
+        <span class="font-serif-display italic gold-gradient-text font-semibold">Million-Dollar Brand.</span>
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+        Custom, mobile-first websites and interactive apps built from scratch and deployed live in <strong class="text-white font-semibold">24–48 hours</strong>. One flat rate. Zero monthly fees.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <button type="button" data-open-booking class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl shadow-amber-500/25 transition-all">
+          Get Your Site for $150
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+        <a href="#work" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm sm:text-base transition-all">
+          See Live Work
+        </a>
+      </div>
+
+      <!-- Trust Strip -->
+      <div class="mt-12 pt-8 border-t border-slate-800/70 grid grid-cols-3 gap-4 max-w-xl mx-auto text-center">
+        <div>
+          <div class="text-xl sm:text-2xl font-extrabold text-white">$150</div>
+          <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Flat-Rate Build</div>
+        </div>
+        <div>
+          <div class="text-xl sm:text-2xl font-extrabold text-amber-400">24–48h</div>
+          <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Launch Turnaround</div>
+        </div>
+        <div>
+          <div class="text-xl sm:text-2xl font-extrabold text-white">$0/mo</div>
+          <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Free GitHub Hosting</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE $150 QUICK CLOSE -->
+    <section id="package" class="py-10 sm:py-14">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Signature Package</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">The $150 Quick Close</h2>
+        <p class="text-sm text-slate-400 mt-2 max-w-lg mx-auto">Everything a local business, DJ, or tradesperson needs to look established online—without agency bloat.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 1 -->
+        <div class="glass-card-gold rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <h3 class="text-lg font-bold text-amber-300">What You Get</h3>
+              <span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-[11px] font-bold text-amber-300">ALL-IN-ONE</span>
             </div>
-            <div class="card">
-                <h3>Why Prime?</h3>
-                <ul>
-                    <li>I build from scratch—no cookie-cutter templates</li>
-                    <li>No monthly subscription fees</li>
-                    <li>Fast turnaround (24-48 hours)</li>
-                    <li>Built by a local Rochester tradesman & developer</li>
-                </ul>
-            </div>
+            <ul class="space-y-3.5 text-sm text-slate-200">
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+                <span><strong class="text-white">Custom 1-page website or app</strong> tailored to your brand</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+                <span><strong class="text-white">Mobile-first design</strong> built to shine on phones &amp; desktops</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+                <span><strong class="text-white">Direct Venmo / Cash App</strong> payment &amp; tip integration</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+                <span><strong class="text-white">Deployed to GitHub Pages</strong> with free, reliable hosting</span>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <!-- PORTFOLIO -->
-<section class="portfolio">
-    <h2>Recent Work</h2>
-    <p><strong>DJ Dan's Music Bingo</strong></p>
-    <p>An interactive, fully deployed web app built for a local DJ. Features include a Fairness Queue, VIP Pre-Event lists, live event cues, and a 2-deck mixer.</p>
-    
-    <img src="Screenshot_20261129_232128_Edge.jpg" alt="DJ Dan's Music Bingo App" style="width: 100%; border-radius: 8px; margin-bottom: 20px;">
-    <img src="Screenshot_20261127_174806_Google.jpg" alt="DJ Dan's Music Bingo Host Booth" style="width: 100%; border-radius: 8px; margin-bottom: 20px;">
+        <!-- Card 2 -->
+        <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <h3 class="text-lg font-bold text-white">Why Prime?</h3>
+              <span class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300">LOCAL &amp; DIRECT</span>
+            </div>
+            <ul class="space-y-3.5 text-sm text-slate-300">
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+                <span><strong class="text-white">Built from scratch</strong>—no cookie-cutter drag-and-drop templates</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+                <span><strong class="text-white">No monthly subscription fees</strong> eating into your profits</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+                <span><strong class="text-white">Fast 24–48 hour turnaround</strong> from idea to live link</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+                <span><strong class="text-white">Rochester tradesman &amp; developer</strong>—real work ethic, zero fluff</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <a href="https://phiprime13.github.io/djdan-bingo/" target="_blank" class="demo-link">View Live Demo ↗</a>
-</section>
+    <!-- PORTFOLIO SHOWCASE -->
+    <section id="work" class="py-12 sm:py-16">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800/80 pb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Featured Build</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">DJ Dan's Music Bingo</h2>
+            <p class="text-sm text-slate-300 mt-2 max-w-xl leading-relaxed">
+              An interactive, fully deployed web app built for a local DJ—complete with a Fairness Request Queue, VIP Pre-Event lists, live organizer cues, printable cards, and a 2-deck audio mixer.
+            </p>
+          </div>
+          <a href="https://phiprime13.github.io/djdan-bingo/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs sm:text-sm font-bold transition-all shrink-0">
+            View Live Demo
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+
+        <!-- Screenshots in sleek browser/device frames -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <figure class="rounded-2xl bg-slate-950/90 border border-slate-800 overflow-hidden shadow-xl">
+            <div class="px-3 py-2 border-b border-slate-800/80 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-500/70"></span>
+              <span class="w-2 h-2 rounded-full bg-amber-500/70"></span>
+              <span class="w-2 h-2 rounded-full bg-emerald-500/70"></span>
+              <span class="ml-1.5 text-[10px] text-slate-400 font-mono truncate">Live Bingo Home</span>
+            </div>
+            <img src="Screenshot_20261130_002141_Edge.jpg" alt="DJ Dan's Music Bingo Live Site" class="w-full h-auto block object-cover" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" /><div class="hidden p-6 text-center text-xs text-slate-400">Upload Screenshot_20261130_002141_Edge.jpg</div>
+          </figure>
+
+          <figure class="rounded-2xl bg-slate-950/90 border border-slate-800 overflow-hidden shadow-xl">
+            <div class="px-3 py-2 border-b border-slate-800/80 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-500/70"></span>
+              <span class="w-2 h-2 rounded-full bg-amber-500/70"></span>
+              <span class="w-2 h-2 rounded-full bg-emerald-500/70"></span>
+              <span class="ml-1.5 text-[10px] text-slate-400 font-mono truncate">Host Booth</span>
+            </div>
+            <img src="Screenshot_20261127_174716_Google.jpg" alt="DJ Dan's Music Bingo Host Booth" class="w-full h-auto block object-cover" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" /><div class="hidden p-6 text-center text-xs text-slate-400">Upload Screenshot_20261127_174716_Google.jpg</div>
+          </figure>
+
+          <figure class="rounded-2xl bg-slate-950/90 border border-slate-800 overflow-hidden shadow-xl">
+            <div class="px-3 py-2 border-b border-slate-800/80 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-500/70"></span>
+              <span class="w-2 h-2 rounded-full bg-amber-500/70"></span>
+              <span class="w-2 h-2 rounded-full bg-emerald-500/70"></span>
+              <span class="ml-1.5 text-[10px] text-slate-400 font-mono truncate">VIP &amp; Requests</span>
+            </div>
+            <img src="Screenshot_20261127_174742_Google.jpg" alt="VIP Pre-Event Song List" class="w-full h-auto block object-cover" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" /><div class="hidden p-6 text-center text-xs text-slate-400">Upload Screenshot_20261127_174742_Google.jpg</div>
+          </figure>
+
+          <figure class="rounded-2xl bg-slate-950/90 border border-slate-800 overflow-hidden shadow-xl">
+            <div class="px-3 py-2 border-b border-slate-800/80 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-500/70"></span>
+              <span class="w-2 h-2 rounded-full bg-amber-500/70"></span>
+              <span class="w-2 h-2 rounded-full bg-emerald-500/70"></span>
+              <span class="ml-1.5 text-[10px] text-slate-400 font-mono truncate">Event &amp; Cues</span>
+            </div>
+            <img src="Screenshot_20261127_174802_Google.jpg" alt="Event Manager & Scribe Pad" class="w-full h-auto block object-cover" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" /><div class="hidden p-6 text-center text-xs text-slate-400">Upload Screenshot_20261127_174802_Google.jpg</div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="process" class="py-10 sm:py-14">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Simple Process</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">From Idea to Live Link in 3 Steps</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="w-8 h-8 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 font-extrabold text-sm flex items-center justify-center mb-4">1</div>
+          <h3 class="text-base font-bold text-white">Send Your Details</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">Email your business name, what you offer, and any photos or payment links you want featured.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+          <div class="w-8 h-8 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 font-extrabold text-sm flex items-center justify-center mb-4">2</div>
+          <h3 class="text-base font-bold text-white">Custom Build in 24–48h</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">I hand-code a fast, mobile-ready page or app tailored to your style—no bloated templates.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+          <div class="w-8 h-8 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 font-extrabold text-sm flex items-center justify-center mb-4">3</div>
+          <h3 class="text-base font-bold text-white">Launch &amp; Own It</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">We push it live on GitHub Pages with $0/month hosting. Share your link anywhere immediately.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA BANNER -->
+    <section class="py-10">
+      <div class="glass-card-gold rounded-3xl p-8 sm:p-12 text-center space-y-5">
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Ready to Upgrade Your Online Presence?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
+          Lock in your custom 1-page site or interactive web app for a flat $150—live in 24–48 hours.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button type="button" data-open-booking class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl shadow-amber-500/25 transition-all">
+            Start Your $150 Build &rarr;
+          </button>
+          <button id="copyEmailBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition-all">
+            Copy Email Address
+          </button>
+        </div>
+        <p id="copyEmailStatus" class="text-xs text-emerald-400 font-medium min-h-[1rem]"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 mt-12 py-8 px-5 text-center text-xs text-slate-400">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span><strong class="text-slate-200">Prime Web Builds</strong> &bull; Rochester, NY</span>
+      <a href="mailto:primewebbuildsrochesterny@gmail.com" class="text-amber-300 hover:text-amber-200 font-semibold transition-colors">
+        primewebbuildsrochesterny@gmail.com
+      </a>
+    </div>
+  </footer>
+
+
+  <!-- Booking / Project Brief Modal -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card-gold rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">$150 Flat Rate</span>
+          <h3 class="text-lg font-extrabold text-white">Start Your Build</h3>
+        </div>
+        <button id="closeBookingBtn" type="button" class="text-slate-400 hover:text-white text-2xl leading-none px-1">&times;</button>
+      </div>
+
+      <form id="bookingForm" class="space-y-3">
+        <div>
+          <label for="clientName" class="block text-xs font-semibold text-slate-300 mb-1">Your Name / Business</label>
+          <input id="clientName" type="text" required placeholder="e.g. Mike's Auto Detailing" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label for="clientContact" class="block text-xs font-semibold text-slate-300 mb-1">Your Phone or Email</label>
+          <input id="clientContact" type="text" required placeholder="e.g. 585-555-0199 or you@email.com" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label for="clientNeed" class="block text-xs font-semibold text-slate-300 mb-1">What do you need?</label>
+          <textarea id="clientNeed" rows="3" required placeholder="1-page business site, booking/payment links, DJ app, etc." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"></textarea>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2 pt-1">
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-colors">
+            Open in Email App
+          </button>
+          <button id="copyBriefBtn" type="button" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition-colors">
+            Copy Info
+          </button>
+        </div>
+        <p id="bookingStatus" class="text-xs text-emerald-400 font-medium min-h-[1rem]"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const EMAIL = "primewebbuildsrochesterny@gmail.com";
+      const modal = document.getElementById("bookingModal");
+      const statusEl = document.getElementById("bookingStatus");
+      const copyEmailStatus = document.getElementById("copyEmailStatus");
+
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+        onDone();
+      }
+
+      document.querySelectorAll("[data-open-booking]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          statusEl.textContent = "";
+          modal.classList.remove("hidden");
+        });
+      });
+
+      document.getElementById("closeBookingBtn").addEventListener("click", () => modal.classList.add("hidden"));
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.add("hidden"); });
+
+      document.getElementById("copyEmailBtn").addEventListener("click", () => {
+        copyText(EMAIL, () => {
+          copyEmailStatus.textContent = "Copied " + EMAIL + " to clipboard!";
+        });
+      });
+
+      function buildBrief() {
+        const name = document.getElementById("clientName").value.trim() || "(Not entered)";
+        const contact = document.getElementById("clientContact").value.trim() || "(Not entered)";
+        const need = document.getElementById("clientNeed").value.trim() || "(Not entered)";
+        return "Business / Name: " + name + "\nContact: " + contact + "\nProject Details: " + need;
+      }
+
+      document.getElementById("copyBriefBtn").addEventListener("click", () => {
+        const text = "To: " + EMAIL + "\n\n" + buildBrief();
+        copyText(text, () => {
+          statusEl.textContent = "Project details & email copied! Paste into any message or email.";
+        });
+      });
+
+      document.getElementById("bookingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const subject = encodeURIComponent("New $150 Build Request - " + document.getElementById("clientName").value.trim());
+        const body = encodeURIComponent(buildBrief());
+        window.location.href = "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
+        statusEl.textContent = "Opening your email app...";
+      });
+    })();
+  </script>
+</body>
+</html>
+```
