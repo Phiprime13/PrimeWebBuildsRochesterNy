@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -6,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prime Web Builds | Rochester, NY</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
@@ -39,6 +39,42 @@
       border: 1px solid rgba(245, 158, 11, 0.35);
       box-shadow: 0 24px 60px -20px rgba(245, 158, 11, 0.16);
     }
+
+    /* Prime HyperFrame Embedded Stage */
+    #root {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      background: radial-gradient(circle at 50% 45%, #111827 0%, #070B14 78%);
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      #root {
+        height: 480px;
+      }
+    }
+    .hf-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(245, 158, 11, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 158, 11, 0.07) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
+      pointer-events: none;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 2rem;
+      z-index: 10;
+    }
   </style>
 </head>
 <body class="ambient-glow min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
@@ -57,6 +93,7 @@
       </a>
 
       <nav class="hidden sm:flex items-center gap-6 text-xs font-medium text-slate-300">
+        <a href="#hyperframe" class="hover:text-amber-300 transition-colors">HyperFrame</a>
         <a href="#package" class="hover:text-amber-300 transition-colors">The $150 Build</a>
         <a href="#work" class="hover:text-amber-300 transition-colors">Recent Work</a>
         <a href="#process" class="hover:text-amber-300 transition-colors">How It Works</a>
@@ -71,7 +108,7 @@
   <main id="top" class="max-w-5xl mx-auto px-5">
 
     <!-- HERO SECTION -->
-    <section class="py-16 sm:py-24 text-center max-w-3xl mx-auto">
+    <section class="pt-14 pb-10 sm:pt-20 sm:pb-12 text-center max-w-3xl mx-auto">
       <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-semibold tracking-wide mb-6">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
         Rochester's Custom Web &amp; App Studio
@@ -109,6 +146,114 @@
         <div>
           <div class="text-xl sm:text-2xl font-extrabold text-white">$0/mo</div>
           <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Free GitHub Hosting</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIME HYPERFRAME LIVE MOTION STAGE -->
+    <section id="hyperframe" class="py-6 sm:py-10">
+      <div class="glass-card-gold rounded-3xl overflow-hidden">
+        <!-- Top Stage Bar -->
+        <div class="px-5 py-3 border-b border-slate-800/90 bg-slate-950/80 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="text-[11px] font-mono uppercase tracking-widest text-amber-300 font-semibold">Prime HyperFrame Engine</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="hfToggleBtn" type="button" class="px-3 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-200 transition-colors">
+              Pause
+            </button>
+            <button id="hfReplayBtn" type="button" class="px-3 py-1 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-[11px] font-semibold text-amber-300 transition-colors">
+              Replay
+            </button>
+          </div>
+        </div>
+
+        <!-- Composition Root (Preserves HyperFrame timeline hooks + adds custom SVG imagery) -->
+        <div
+          id="root"
+          data-composition-id="main"
+          data-start="0"
+          data-duration="8"
+          data-width="1080"
+          data-height="1920"
+        >
+          <!-- Architectural Blueprint Grid -->
+          <div class="hf-grid"></div>
+
+          <!-- Layered Sacred Geometry / Orbital Visual Imagery -->
+          <svg id="hf-orbit-art" class="absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="goldCore" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.32" />
+                <stop offset="65%" stop-color="#D97706" stop-opacity="0.06" />
+                <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="ringStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.55" />
+                <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.15" />
+                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.45" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft ambient core -->
+            <circle cx="400" cy="250" r="220" fill="url(#goldCore)" />
+
+            <!-- Outer precision ring -->
+            <g id="hf-ring-outer" style="transform-origin: 400px 250px;">
+              <circle cx="400" cy="250" r="195" stroke="url(#ringStroke)" stroke-width="1" stroke-dasharray="6 10" />
+              <circle cx="400" cy="55" r="4" fill="#F59E0B" />
+              <circle cx="400" cy="445" r="4" fill="#38BDF8" />
+            </g>
+
+            <!-- Inner geometric diamond & ring -->
+            <g id="hf-ring-inner" style="transform-origin: 400px 250px;">
+              <circle cx="400" cy="250" r="138" stroke="rgba(245, 158, 11, 0.25)" stroke-width="1.2" />
+              <polygon points="400,112 538,250 400,388 262,250" stroke="rgba(253, 230, 138, 0.22)" stroke-width="1" />
+            </g>
+
+            <!-- Corner viewfinder crosshairs -->
+            <path d="M40 65 V40 H65 M735 40 H760 V65 M760 435 V460 H735 M65 460 H40 V435" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1.5" />
+          </svg>
+
+          <!-- Clip 1: Title -->
+          <section
+            class="clip"
+            data-start="0"
+            data-duration="3.5"
+            data-track-index="1"
+            id="title-clip"
+          >
+            <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] font-mono uppercase tracking-[0.22em] mb-4">
+              Code-Driven Motion
+            </span>
+            <h2 id="title" class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-none mb-4">
+              Prime<br><span class="gold-gradient-text font-serif-display italic font-semibold">HyperFrame</span>
+            </h2>
+            <p id="subtitle" class="text-sm sm:text-lg text-slate-300 max-w-md">
+              Your composition. Fully owned.
+            </p>
+          </section>
+
+          <!-- Clip 2: Second message -->
+          <section
+            class="clip"
+            data-start="3.2"
+            data-duration="4.8"
+            data-track-index="1"
+            id="second-clip"
+            style="opacity: 0;"
+          >
+            <span class="px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-[10px] font-mono uppercase tracking-[0.22em] mb-4">
+              Mobile-First Architecture
+            </span>
+            <h2 id="line2" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
+              Built on phone.<br><span class="text-amber-400">Ready for later.</span>
+            </h2>
+            <p id="line2-sub" class="text-sm sm:text-lg text-slate-300 max-w-md">
+              When you can render, this same file becomes video.
+            </p>
+          </section>
         </div>
       </div>
     </section>
@@ -269,46 +414,54 @@
     </section>
 
     <!-- FINAL CTA BANNER -->
-<section class="py-10">
-  <div class="glass-card-gold rounded-3xl p-8 sm:p-12 text-center space-y-5">
-    <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-      Ready to Upgrade Your Online Presence?
-    </h2>
-    <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-      Lock in your custom 1-page site or interactive web app for a flat $150—live in 24–48 hours.
-    </p>
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-      <button type="button" data-open-booking class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl shadow-amber-500/25 transition-all">
-        Start Your $150 Build &rarr;
-      </button>
-          <!-- Venmo Payment -->
-<div class="pt-4">
-  <a href="https://venmo.com/u/Primere-Holmes" 
-     target="_blank" 
-     rel="noopener"
-     class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#008CFF] hover:bg-[#0070CC] text-white font-bold text-sm sm:text-base transition-all shadow-lg">
-    Pay with Venmo → @Primere-Holmes
-  </a>
-  
-  <div class="mt-5 flex flex-col items-center">
-    <img 
-      src="Screenshot_20261206_112543_Venmo.jpg" 
-      alt="Venmo QR Code – @Primere-Holmes" 
-      class="w-48 sm:w-56 rounded-xl border border-slate-700 shadow-lg"
-    />
-    <p class="text-xs text-slate-400 mt-2.5">Scan to pay with Venmo</p>
-  </div>
-</div>
-      Prefer email? 
-      <button id="copyEmailBtn" type="button" class="text-amber-300 hover:text-amber-200 font-semibold underline underline-offset-2">
-        Copy email address
-      </button>
-    </p>
-    <p id="copyEmailStatus" class="text-xs text-emerald-400 font-medium min-h-[1rem]"></p>
+    <section class="py-10">
+      <div class="glass-card-gold rounded-3xl p-8 sm:p-12 text-center space-y-6">
+        <div class="space-y-3">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Ready to Upgrade Your Online Presence?
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
+            Lock in your custom 1-page site or interactive web app for a flat $150—live in 24–48 hours.
+          </p>
+        </div>
 
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <button type="button" data-open-booking class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl shadow-amber-500/25 transition-all">
+            Start Your $150 Build &rarr;
+          </button>
 
-  
-</section>
+          <a href="https://venmo.com/u/Primere-Holmes"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#008CFF] hover:bg-[#0070CC] text-white font-bold text-sm sm:text-base transition-all shadow-lg">
+            Pay with Venmo &rarr; @Primere-Holmes
+          </a>
+        </div>
+
+        <!-- Venmo QR -->
+        <div class="pt-2 flex flex-col items-center">
+          <img
+            src="Screenshot_20261206_112543_Venmo.jpg"
+            alt="Venmo QR Code – @Primere-Holmes"
+            class="w-44 sm:w-52 rounded-xl border border-slate-700 shadow-lg"
+          />
+          <p class="text-xs text-slate-400 mt-2.5">Scan to pay with Venmo</p>
+        </div>
+
+        <!-- Direct Email Copy -->
+        <div class="pt-2 border-t border-slate-800/70 max-w-md mx-auto">
+          <p class="text-xs sm:text-sm text-slate-300">
+            Prefer email?
+            <button id="copyEmailBtn" type="button" class="text-amber-300 hover:text-amber-200 font-semibold underline underline-offset-2 ml-1">
+              Copy email address
+            </button>
+          </p>
+          <p id="copyEmailStatus" class="text-xs text-emerald-400 font-medium min-h-[1rem] mt-1"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- FOOTER -->
   <footer class="border-t border-slate-800/80 mt-12 py-8 px-5 text-center text-xs text-slate-400">
@@ -319,7 +472,6 @@
       </a>
     </div>
   </footer>
-
 
   <!-- Booking / Project Brief Modal -->
   <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
@@ -360,68 +512,19 @@
 
   <script>
     (function () {
-      const EMAIL = "primewebbuildsrochesterny@gmail.com";
-      const modal = document.getElementById("bookingModal");
-      const statusEl = document.getElementById("bookingStatus");
-      const copyEmailStatus = document.getElementById("copyEmailStatus");
+      /* 1. Prime HyperFrame GSAP Composition */
+      const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.8 });
 
-      function copyText(text, onDone) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
-        } else {
-          fallbackCopy(text, onDone);
-        }
-      }
+      // Continuous subtle geometric ring rotation tied to timeline
+      tl.to("#hf-ring-outer", { rotation: 180, duration: 8, ease: "none" }, 0)
+        .to("#hf-ring-inner", { rotation: -135, scale: 1.06, duration: 8, ease: "sine.inOut" }, 0);
 
-      function fallbackCopy(text, onDone) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); } catch (e) {}
-        ta.remove();
-        onDone();
-      }
-
-      document.querySelectorAll("[data-open-booking]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          statusEl.textContent = "";
-          modal.classList.remove("hidden");
-        });
-      });
-
-      document.getElementById("closeBookingBtn").addEventListener("click", () => modal.classList.add("hidden"));
-      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.add("hidden"); });
-
-      document.getElementById("copyEmailBtn").addEventListener("click", () => {
-        copyText(EMAIL, () => {
-          copyEmailStatus.textContent = "Copied " + EMAIL + " to clipboard!";
-        });
-      });
-
-      function buildBrief() {
-        const name = document.getElementById("clientName").value.trim() || "(Not entered)";
-        const contact = document.getElementById("clientContact").value.trim() || "(Not entered)";
-        const need = document.getElementById("clientNeed").value.trim() || "(Not entered)";
-        return "Business / Name: " + name + "\nContact: " + contact + "\nProject Details: " + need;
-      }
-
-      document.getElementById("copyBriefBtn").addEventListener("click", () => {
-        const text = "To: " + EMAIL + "\n\n" + buildBrief();
-        copyText(text, () => {
-          statusEl.textContent = "Project details & email copied! Paste into any message or email.";
-        });
-      });
-
-      document.getElementById("bookingForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const subject = encodeURIComponent("New $150 Build Request - " + document.getElementById("clientName").value.trim());
-        const body = encodeURIComponent(buildBrief());
-        window.location.href = "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
-        statusEl.textContent = "Opening your email app...";
-      });
-    })();
-  </script>
-</body>
-</html>
-
+      // Clip 1: Title entrance
+      tl.fromTo("#title",
+        { y: 50, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
+        0.3
+      )
+      .fromTo("#subtitle",
+        { y: 25, opacity: 0 },
+        { y: 0, opacity: 
