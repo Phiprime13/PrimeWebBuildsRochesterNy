@@ -510,21 +510,139 @@
     </div>
   </div>
 
-  <script>
+    <script>
     (function () {
-      /* 1. Prime HyperFrame GSAP Composition */
-      const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.8 });
+      const titleClip = document.getElementById("title-clip");
+      const secondClip = document.getElementById("second-clip");
+      const titleEl = document.getElementById("title");
+      const subtitleEl = document.getElementById("subtitle");
+      const line2El = document.getElementById("line2");
+      const line2SubEl = document.getElementById("line2-sub");
+      const toggleBtn = document.getElementById("hfToggleBtn");
+      const replayBtn = document.getElementById("hfReplayBtn");
 
-      // Continuous subtle geometric ring rotation tied to timeline
-      tl.to("#hf-ring-outer", { rotation: 180, duration: 8, ease: "none" }, 0)
-        .to("#hf-ring-inner", { rotation: -135, scale: 1.06, duration: 8, ease: "sine.inOut" }, 0);
+      if (window.gsap) {
+        const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.8 });
 
-      // Clip 1: Title entrance
-      tl.fromTo("#title",
-        { y: 50, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
-        0.3
-      )
-      .fromTo("#subtitle",
-        { y: 25, opacity: 0 },
-        { y: 0, opacity: 
+        tl.to("#hf-ring-outer", { rotation: 180, svgOrigin: "400 250", duration: 8, ease: "none" }, 0)
+          .to("#hf-ring-inner", { rotation: -135, scale: 1.06, svgOrigin: "400 250", duration: 8, ease: "sine.inOut" }, 0)
+          .fromTo(titleEl, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, 0.3)
+          .fromTo(subtitleEl, { y: 25, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" }, 0.7)
+          .to(titleClip, { opacity: 0, duration: 0.6, ease: "power1.in" }, 3.0)
+          .to(secondClip, { opacity: 1, duration: 0.6, ease: "power1.out" }, 3.1)
+          .fromTo(line2El, { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 3.3)
+          .fromTo(line2SubEl, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 3.7)
+          .to(secondClip, { opacity: 0, duration: 0.8, ease: "power1.in" }, 7.2);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines.main = tl;
+
+        toggleBtn.addEventListener("click", () => {
+          if (tl.paused()) {
+            tl.play();
+            toggleBtn.textContent = "Pause";
+          } else {
+            tl.pause();
+            toggleBtn.textContent = "Play";
+          }
+        });
+
+        replayBtn.addEventListener("click", () => {
+          tl.restart();
+          toggleBtn.textContent = "Pause";
+        });
+      } else {
+        // Fallback if GSAP CDN did not load
+        let showSecond = false;
+        let paused = false;
+
+        function runCycle() {
+          if (paused) return;
+          showSecond = !showSecond;
+          titleClip.style.opacity = showSecond ? "0" : "1";
+          secondClip.style.opacity = showSecond ? "1" : "0";
+        }
+
+        titleClip.style.opacity = "1";
+        secondClip.style.opacity = "0";
+        let timer = setInterval(runCycle, 3600);
+
+        toggleBtn.addEventListener("click", () => {
+          paused = !paused;
+          toggleBtn.textContent = paused ? "Play" : "Pause";
+        });
+
+        replayBtn.addEventListener("click", () => {
+          clearInterval(timer);
+          paused = false;
+          showSecond = false;
+          titleClip.style.opacity = "1";
+          secondClip.style.opacity = "0";
+          toggleBtn.textContent = "Pause";
+          timer = setInterval(runCycle, 3600);
+        });
+      }
+
+      /* Booking Modal & Email Copy */
+      const EMAIL = "primewebbuildsrochesterny@gmail.com";
+      const modal = document.getElementById("bookingModal");
+      const statusEl = document.getElementById("bookingStatus");
+      const copyEmailStatus = document.getElementById("copyEmailStatus");
+
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+        onDone();
+      }
+
+      document.querySelectorAll("[data-open-booking]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          statusEl.textContent = "";
+          modal.classList.remove("hidden");
+        });
+      });
+
+      document.getElementById("closeBookingBtn").addEventListener("click", () => modal.classList.add("hidden"));
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.add("hidden"); });
+
+      document.getElementById("copyEmailBtn").addEventListener("click", () => {
+        copyText(EMAIL, () => {
+          copyEmailStatus.textContent = "Copied " + EMAIL + " to clipboard!";
+        });
+      });
+
+      function buildBrief() {
+        const name = document.getElementById("clientName").value.trim() || "(Not entered)";
+        const contact = document.getElementById("clientContact").value.trim() || "(Not entered)";
+        const need = document.getElementById("clientNeed").value.trim() || "(Not entered)";
+        return "Business / Name: " + name + "\nContact: " + contact + "\nProject Details: " + need;
+      }
+
+      document.getElementById("copyBriefBtn").addEventListener("click", () => {
+        const text = "To: " + EMAIL + "\n\n" + buildBrief();
+        copyText(text, () => {
+          statusEl.textContent = "Project details & email copied! Paste into any message or email.";
+        });
+      });
+
+      document.getElementById("bookingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const subject = encodeURIComponent("New $150 Build Request - " + document.getElementById("clientName").value.trim());
+        const body = encodeURIComponent(buildBrief());
+        window.location.href = "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
+        statusEl.textContent = "Opening your email app...";
+      });
+    })();
+  </script>
