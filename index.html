@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="nnS123dSvbSwxv8kO-YiU4Z1SWptflDrFqW6lvPZTWU" />
   <title>Prime Web Builds | Rochester, NY</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -94,13 +95,13 @@
 
       <nav class="hidden sm:flex items-center gap-6 text-xs font-medium text-slate-300">
         <a href="#hyperframe" class="hover:text-amber-300 transition-colors">HyperFrame</a>
-        <a href="#package" class="hover:text-amber-300 transition-colors">The $150 Build</a>
+        <a href="#packages" class="hover:text-amber-300 transition-colors">Packages &amp; Rates</a>
         <a href="#work" class="hover:text-amber-300 transition-colors">Recent Work</a>
         <a href="#process" class="hover:text-amber-300 transition-colors">How It Works</a>
       </nav>
 
       <button type="button" data-open-booking class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold tracking-wide shadow-lg shadow-amber-500/20 transition-all">
-        Book a Build
+        Request a Quote
       </button>
     </div>
   </header>
@@ -120,12 +121,12 @@
       </h1>
 
       <p class="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
-        Custom, mobile-first websites and interactive apps built from scratch and deployed live in <strong class="text-white font-semibold">24–48 hours</strong>. One flat rate. Zero monthly fees.
+        Custom, mobile-first websites and interactive web apps engineered from scratch and deployed live in <strong class="text-white font-semibold">5–10 business days</strong>. Full ownership. Zero monthly platform fees.
       </p>
 
       <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
         <button type="button" data-open-booking class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl shadow-amber-500/25 transition-all">
-          Get Your Site for $150
+          Start Your Build
           <span aria-hidden="true">&rarr;</span>
         </button>
         <a href="#work" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm sm:text-base transition-all">
@@ -136,12 +137,12 @@
       <!-- Trust Strip -->
       <div class="mt-12 pt-8 border-t border-slate-800/70 grid grid-cols-3 gap-4 max-w-xl mx-auto text-center">
         <div>
-          <div class="text-xl sm:text-2xl font-extrabold text-white">$150</div>
-          <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Flat-Rate Build</div>
+          <div class="text-xl sm:text-2xl font-extrabold text-white">$750+</div>
+          <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Custom Build Tiers</div>
         </div>
         <div>
-          <div class="text-xl sm:text-2xl font-extrabold text-amber-400">24–48h</div>
-          <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Launch Turnaround</div>
+          <div class="text-xl sm:text-2xl font-extrabold text-amber-400">5–10 Days</div>
+          <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Focused Turnaround</div>
         </div>
         <div>
           <div class="text-xl sm:text-2xl font-extrabold text-white">$0/mo</div>
@@ -169,7 +170,7 @@
           </div>
         </div>
 
-        <!-- Composition Root (Preserves HyperFrame timeline hooks + adds custom SVG imagery) -->
+        <!-- Composition Root -->
         <div
           id="root"
           data-composition-id="main"
@@ -196,23 +197,19 @@
               </linearGradient>
             </defs>
 
-            <!-- Soft ambient core -->
             <circle cx="400" cy="250" r="220" fill="url(#goldCore)" />
 
-            <!-- Outer precision ring -->
             <g id="hf-ring-outer" style="transform-origin: 400px 250px;">
               <circle cx="400" cy="250" r="195" stroke="url(#ringStroke)" stroke-width="1" stroke-dasharray="6 10" />
               <circle cx="400" cy="55" r="4" fill="#F59E0B" />
               <circle cx="400" cy="445" r="4" fill="#38BDF8" />
             </g>
 
-            <!-- Inner geometric diamond & ring -->
             <g id="hf-ring-inner" style="transform-origin: 400px 250px;">
               <circle cx="400" cy="250" r="138" stroke="rgba(245, 158, 11, 0.25)" stroke-width="1.2" />
               <polygon points="400,112 538,250 400,388 262,250" stroke="rgba(253, 230, 138, 0.22)" stroke-width="1" />
             </g>
 
-            <!-- Corner viewfinder crosshairs -->
             <path d="M40 65 V40 H65 M735 40 H760 V65 M760 435 V460 H735 M65 460 H40 V435" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1.5" />
           </svg>
 
@@ -258,69 +255,124 @@
       </div>
     </section>
 
-    <!-- THE $150 QUICK CLOSE -->
-    <section id="package" class="py-10 sm:py-14">
+    <!-- CUSTOM PACKAGES & MARKET RATES -->
+    <section id="packages" class="py-10 sm:py-14">
       <div class="text-center mb-10">
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Signature Package</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">The $150 Quick Close</h2>
-        <p class="text-sm text-slate-400 mt-2 max-w-lg mx-auto">Everything a local business, DJ, or tradesperson needs to look established online—without agency bloat.</p>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Transparent Pricing</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">Built From Scratch. Priced Fairly.</h2>
+        <p class="text-sm text-slate-400 mt-2 max-w-xl mx-auto">Every project is hand-coded for speed, mobile responsiveness, and full ownership—no bloated drag-and-drop templates or recurring agency retainers.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Card 1 -->
-        <div class="glass-card-gold rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Tier 1: Launch Page -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-5">
-              <h3 class="text-lg font-bold text-amber-300">What You Get</h3>
-              <span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-[11px] font-bold text-amber-300">ALL-IN-ONE</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Tier 01</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300">5–7 Days</span>
             </div>
-            <ul class="space-y-3.5 text-sm text-slate-200">
-              <li class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
-                <span><strong class="text-white">Custom 1-page website or app</strong> tailored to your brand</span>
+            <h3 class="text-xl font-bold text-white">Launch Page</h3>
+            <div class="mt-3 mb-4">
+              <span class="text-xs text-slate-400 block">Starting at</span>
+              <span class="text-3xl font-extrabold text-white">$750</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed mb-5">Ideal for local trades, solo operators, DJs, and service pros needing a sharp, high-converting digital storefront.</p>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-400 font-bold">&#10003;</span>
+                <span>Custom hand-coded 1-page brand site</span>
               </li>
-              <li class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
-                <span><strong class="text-white">Mobile-first design</strong> built to shine on phones &amp; desktops</span>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-400 font-bold">&#10003;</span>
+                <span>Mobile-first layout &amp; fast load speeds</span>
               </li>
-              <li class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
-                <span><strong class="text-white">Direct Venmo / Cash App</strong> payment &amp; tip integration</span>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-400 font-bold">&#10003;</span>
+                <span>Direct Venmo, Cash App &amp; booking links</span>
               </li>
-              <li class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
-                <span><strong class="text-white">Deployed to GitHub Pages</strong> with free, reliable hosting</span>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-400 font-bold">&#10003;</span>
+                <span>Live deployment with $0/mo hosting</span>
               </li>
             </ul>
           </div>
+          <button type="button" data-open-booking data-tier="Launch Page ($750+)" class="mt-7 w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-xs sm:text-sm transition-colors">
+            Inquire About Launch Page
+          </button>
         </div>
 
-        <!-- Card 2 -->
-        <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+        <!-- Tier 2: Business Build (Featured) -->
+        <div class="glass-card-gold rounded-3xl p-7 flex flex-col justify-between relative">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-5">
-              <h3 class="text-lg font-bold text-white">Why Prime?</h3>
-              <span class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300">LOCAL &amp; DIRECT</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Most Popular</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[11px] font-bold text-amber-300">7–10 Days</span>
             </div>
-            <ul class="space-y-3.5 text-sm text-slate-300">
-              <li class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
-                <span><strong class="text-white">Built from scratch</strong>—no cookie-cutter drag-and-drop templates</span>
+            <h3 class="text-xl font-bold text-white">Full Business Build</h3>
+            <div class="mt-3 mb-4">
+              <span class="text-xs text-amber-300/80 block">Starting at</span>
+              <span class="text-3xl font-extrabold text-amber-400">$1,650</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed mb-5">Built for established Rochester businesses, contractors, and shops ready to showcase services and capture leads.</p>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-400 font-bold">&#10003;</span>
+                <span>Multi-page or deep multi-section architecture</span>
               </li>
-              <li class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
-                <span><strong class="text-white">No monthly subscription fees</strong> eating into your profits</span>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-400 font-bold">&#10003;</span>
+                <span>Project galleries, service menus &amp; quote forms</span>
               </li>
-              <li class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
-                <span><strong class="text-white">Fast 24–48 hour turnaround</strong> from idea to live link</span>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-400 font-bold">&#10003;</span>
+                <span>Google Search Console &amp; local SEO setup</span>
               </li>
-              <li class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
-                <span><strong class="text-white">Rochester tradesman &amp; developer</strong>—real work ethic, zero fluff</span>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-400 font-bold">&#10003;</span>
+                <span>100% code ownership &amp; zero monthly fees</span>
               </li>
             </ul>
           </div>
+          <button type="button" data-open-booking data-tier="Full Business Build ($1,650+)" class="mt-7 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition-all">
+            Start Business Build &rarr;
+          </button>
+        </div>
+
+        <!-- Tier 3: Custom App & Motion -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Tier 03</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-[11px] font-semibold text-sky-300">2–3 Weeks</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Custom App &amp; Motion</h3>
+            <div class="mt-3 mb-4">
+              <span class="text-xs text-slate-400 block">Starting at</span>
+              <span class="text-3xl font-extrabold text-white">$2,800+</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed mb-5">Bespoke interactive software, live event platforms, audio tools, and GSAP motion compositions like Prime HyperFrame.</p>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="text-sky-400 font-bold">&#10003;</span>
+                <span>Custom interactive logic, queues &amp; dashboards</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sky-400 font-bold">&#10003;</span>
+                <span>Audio/media engines &amp; printable generators</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sky-400 font-bold">&#10003;</span>
+                <span>Timeline-driven motion graphics &amp; SVG art</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sky-400 font-bold">&#10003;</span>
+                <span>Direct collaboration from blueprint to launch</span>
+              </li>
+            </ul>
+          </div>
+          <button type="button" data-open-booking data-tier="Custom App & Motion ($2,800+)" class="mt-7 w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-xs sm:text-sm transition-colors">
+            Scope a Custom App
+          </button>
         </div>
       </div>
     </section>
@@ -330,7 +382,7 @@
       <div class="glass-card rounded-3xl p-6 sm:p-10 space-y-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800/80 pb-6">
           <div>
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Featured Build</span>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Featured Custom App</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">DJ Dan's Music Bingo</h2>
             <p class="text-sm text-slate-300 mt-2 max-w-xl leading-relaxed">
               An interactive, fully deployed web app built for a local DJ—complete with a Fairness Request Queue, VIP Pre-Event lists, live organizer cues, printable cards, and a 2-deck audio mixer.
@@ -391,24 +443,24 @@
     <section id="process" class="py-10 sm:py-14">
       <div class="text-center mb-10">
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Simple Process</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">From Idea to Live Link in 3 Steps</h2>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">From Blueprint to Live Launch in 3 Steps</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div class="glass-card rounded-2xl p-6">
           <div class="w-8 h-8 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 font-extrabold text-sm flex items-center justify-center mb-4">1</div>
-          <h3 class="text-base font-bold text-white">Send Your Details</h3>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">Email your business name, what you offer, and any photos or payment links you want featured.</p>
+          <h3 class="text-base font-bold text-white">Scope &amp; Deposit</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">Send your goals, branding, and features. We lock in your tier, timeline, and 50% deposit to kick off.</p>
         </div>
         <div class="glass-card rounded-2xl p-6">
           <div class="w-8 h-8 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 font-extrabold text-sm flex items-center justify-center mb-4">2</div>
-          <h3 class="text-base font-bold text-white">Custom Build in 24–48h</h3>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">I hand-code a fast, mobile-ready page or app tailored to your style—no bloated templates.</p>
+          <h3 class="text-base font-bold text-white">Custom Engineering (5–10 Days)</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">I hand-code a fast, mobile-first site or interactive web app with staging previews along the way.</p>
         </div>
         <div class="glass-card rounded-2xl p-6">
           <div class="w-8 h-8 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 font-extrabold text-sm flex items-center justify-center mb-4">3</div>
-          <h3 class="text-base font-bold text-white">Launch &amp; Own It</h3>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">We push it live on GitHub Pages with $0/month hosting. Share your link anywhere immediately.</p>
+          <h3 class="text-base font-bold text-white">Launch &amp; Full Ownership</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">Once approved, we deploy live with $0/month hosting. You own the code and every link outright.</p>
         </div>
       </div>
     </section>
@@ -418,23 +470,23 @@
       <div class="glass-card-gold rounded-3xl p-8 sm:p-12 text-center space-y-6">
         <div class="space-y-3">
           <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Ready to Upgrade Your Online Presence?
+            Ready to Build Something Authentic?
           </h2>
           <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-            Lock in your custom 1-page site or interactive web app for a flat $150—live in 24–48 hours.
+            Custom websites starting at $750 and interactive web apps starting at $2,800—crafted in Rochester, NY with zero monthly fees.
           </p>
         </div>
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
           <button type="button" data-open-booking class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl shadow-amber-500/25 transition-all">
-            Start Your $150 Build &rarr;
+            Request a Project Quote &rarr;
           </button>
 
           <a href="https://venmo.com/u/Primere-Holmes"
              target="_blank"
              rel="noopener noreferrer"
              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#008CFF] hover:bg-[#0070CC] text-white font-bold text-sm sm:text-base transition-all shadow-lg">
-            Pay with Venmo &rarr; @Primere-Holmes
+            Deposit via Venmo &rarr; @Primere-Holmes
           </a>
         </div>
 
@@ -445,7 +497,7 @@
             alt="Venmo QR Code – @Primere-Holmes"
             class="w-44 sm:w-52 rounded-xl border border-slate-700 shadow-lg"
           />
-          <p class="text-xs text-slate-400 mt-2.5">Scan to pay with Venmo</p>
+          <p class="text-xs text-slate-400 mt-2.5">Scan for project deposits via Venmo</p>
         </div>
 
         <!-- Direct Email Copy -->
@@ -478,8 +530,8 @@
     <div class="glass-card-gold rounded-3xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">$150 Flat Rate</span>
-          <h3 class="text-lg font-extrabold text-white">Start Your Build</h3>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Custom Web &amp; App Studio</span>
+          <h3 class="text-lg font-extrabold text-white">Request a Build Quote</h3>
         </div>
         <button id="closeBookingBtn" type="button" class="text-slate-400 hover:text-white text-2xl leading-none px-1">&times;</button>
       </div>
@@ -494,8 +546,16 @@
           <input id="clientContact" type="text" required placeholder="e.g. 585-555-0199 or you@email.com" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500" />
         </div>
         <div>
-          <label for="clientNeed" class="block text-xs font-semibold text-slate-300 mb-1">What do you need?</label>
-          <textarea id="clientNeed" rows="3" required placeholder="1-page business site, booking/payment links, DJ app, etc." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"></textarea>
+          <label for="clientTier" class="block text-xs font-semibold text-slate-300 mb-1">Project Tier</label>
+          <select id="clientTier" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="Launch Page ($750+)">Launch Page (Starting at $750)</option>
+            <option value="Full Business Build ($1,650+)" selected>Full Business Build (Starting at $1,650)</option>
+            <option value="Custom App & Motion ($2,800+)">Custom App &amp; Motion (Starting at $2,800+)</option>
+          </select>
+        </div>
+        <div>
+          <label for="clientNeed" class="block text-xs font-semibold text-slate-300 mb-1">Project Goals &amp; Features</label>
+          <textarea id="clientNeed" rows="3" required placeholder="Tell me about your business, pages/features needed, and ideal launch timeframe." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"></textarea>
         </div>
         <div class="flex flex-col sm:flex-row gap-2 pt-1">
           <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-colors">
@@ -510,7 +570,7 @@
     </div>
   </div>
 
-    <script>
+  <script>
     (function () {
       const titleClip = document.getElementById("title-clip");
       const secondClip = document.getElementById("second-clip");
@@ -552,7 +612,6 @@
           toggleBtn.textContent = "Pause";
         });
       } else {
-        // Fallback if GSAP CDN did not load
         let showSecond = false;
         let paused = false;
 
@@ -583,11 +642,11 @@
         });
       }
 
-      /* Booking Modal & Email Copy */
       const EMAIL = "primewebbuildsrochesterny@gmail.com";
       const modal = document.getElementById("bookingModal");
       const statusEl = document.getElementById("bookingStatus");
       const copyEmailStatus = document.getElementById("copyEmailStatus");
+      const tierSelect = document.getElementById("clientTier");
 
       function copyText(text, onDone) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -610,6 +669,10 @@
       document.querySelectorAll("[data-open-booking]").forEach(btn => {
         btn.addEventListener("click", () => {
           statusEl.textContent = "";
+          const selectedTier = btn.getAttribute("data-tier");
+          if (selectedTier && tierSelect) {
+            tierSelect.value = selectedTier;
+          }
           modal.classList.remove("hidden");
         });
       });
@@ -626,8 +689,9 @@
       function buildBrief() {
         const name = document.getElementById("clientName").value.trim() || "(Not entered)";
         const contact = document.getElementById("clientContact").value.trim() || "(Not entered)";
+        const tier = tierSelect ? tierSelect.value : "(Not selected)";
         const need = document.getElementById("clientNeed").value.trim() || "(Not entered)";
-        return "Business / Name: " + name + "\nContact: " + contact + "\nProject Details: " + need;
+        return "Business / Name: " + name + "\nContact: " + contact + "\nSelected Tier: " + tier + "\nProject Details: " + need;
       }
 
       document.getElementById("copyBriefBtn").addEventListener("click", () => {
@@ -639,10 +703,12 @@
 
       document.getElementById("bookingForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        const subject = encodeURIComponent("New $150 Build Request - " + document.getElementById("clientName").value.trim());
+        const subject = encodeURIComponent("New Build Quote Request - " + document.getElementById("clientName").value.trim());
         const body = encodeURIComponent(buildBrief());
         window.location.href = "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
         statusEl.textContent = "Opening your email app...";
       });
     })();
   </script>
+</body>
+</html>
