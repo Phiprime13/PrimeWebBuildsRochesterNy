@@ -662,6 +662,122 @@
         document.body.appendChild(ta);
         ta.select();
         try { document.execCommand("copy"); } catch (e) {}
+        ta.remove();  <script>
+    (function () {
+      const titleClip = document.getElementById("title-clip");
+      const secondClip = document.getElementById("second-clip");
+      const titleEl = document.getElementById("title");
+      const subtitleEl = document.getElementById("subtitle");
+      const line2El = document.getElementById("line2");
+      const line2SubEl = document.getElementById("line2-sub");
+      const toggleBtn = document.getElementById("hfToggleBtn");
+      const replayBtn = document.getElementById("hfReplayBtn");
+
+      if (window.gsap) {
+        gsap.set(secondClip, { autoAlpha: 0, y: 18 });
+
+        const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.8 });
+
+        tl.to("#hf-ring-outer", { rotation: 180, svgOrigin: "400 250", duration: 8, ease: "none" }, 0)
+          .to("#hf-ring-inner", { rotation: -135, scale: 1.06, svgOrigin: "400 250", duration: 8, ease: "sine.inOut" }, 0)
+          .set(titleClip, { autoAlpha: 1, y: 0 }, 0)
+          .fromTo(titleEl, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85, ease: "power3.out" }, 0.25)
+          .fromTo(subtitleEl, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "power2.out" }, 0.65)
+          // Exit Clip 1 completely before Clip 2 enters
+          .to(titleClip, { autoAlpha: 0, y: -18, duration: 0.45, ease: "power2.in" }, 2.75)
+          // Enter Clip 2 cleanly
+          .fromTo(secondClip, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.2)
+          .fromTo(line2El, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, ease: "power3.out" }, 3.35)
+          .fromTo(line2SubEl, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 3.7)
+          // Hold then exit Clip 2 before loop repeats
+          .to(secondClip, { autoAlpha: 0, y: -18, duration: 0.65, ease: "power2.in" }, 7.2);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines.main = tl;
+
+        toggleBtn.addEventListener("click", () => {
+          if (tl.paused()) {
+            tl.play();
+            toggleBtn.textContent = "Pause";
+          } else {
+            tl.pause();
+            toggleBtn.textContent = "Play";
+          }
+        });
+
+        replayBtn.addEventListener("click", () => {
+          tl.restart();
+          toggleBtn.textContent = "Pause";
+        });
+      } else {
+        let showSecond = false;
+        let paused = false;
+
+        function setActiveClip(useSecond) {
+          const outgoing = useSecond ? titleClip : secondClip;
+          const incoming = useSecond ? secondClip : titleClip;
+          outgoing.style.opacity = "0";
+          outgoing.style.visibility = "hidden";
+          setTimeout(() => {
+            if (paused) return;
+            incoming.style.visibility = "visible";
+            incoming.style.opacity = "1";
+          }, 350);
+        }
+
+        titleClip.style.visibility = "visible";
+        titleClip.style.opacity = "1";
+        secondClip.style.visibility = "hidden";
+        secondClip.style.opacity = "0";
+
+        let timer = setInterval(() => {
+          if (paused) return;
+          showSecond = !showSecond;
+          setActiveClip(showSecond);
+        }, 3800);
+
+        toggleBtn.addEventListener("click", () => {
+          paused = !paused;
+          toggleBtn.textContent = paused ? "Play" : "Pause";
+        });
+
+        replayBtn.addEventListener("click", () => {
+          clearInterval(timer);
+          paused = false;
+          showSecond = false;
+          secondClip.style.opacity = "0";
+          secondClip.style.visibility = "hidden";
+          titleClip.style.visibility = "visible";
+          titleClip.style.opacity = "1";
+          toggleBtn.textContent = "Pause";
+          timer = setInterval(() => {
+            if (paused) return;
+            showSecond = !showSecond;
+            setActiveClip(showSecond);
+          }, 3800);
+        });
+      }
+
+      const EMAIL = "primewebbuildsrochesterny@gmail.com";
+      const modal = document.getElementById("bookingModal");
+      const statusEl = document.getElementById("bookingStatus");
+      const copyEmailStatus = document.getElementById("copyEmailStatus");
+      const tierSelect = document.getElementById("clientTier");
+
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
         ta.remove();
         onDone();
       }
@@ -710,5 +826,3 @@
       });
     })();
   </script>
-</body>
-</html>
